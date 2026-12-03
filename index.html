@@ -74,7 +74,6 @@
       display: flex;
     }
 
-    /* START SCREEN */
     .start-header {
       display: flex;
       flex-direction: column;
@@ -250,7 +249,6 @@
       flex-shrink: 0;
     }
 
-    /* QUIZ SCREEN */
     .quiz-top-bar {
       display: flex;
       align-items: center;
@@ -378,7 +376,6 @@
       word-break: break-word;
     }
 
-    /* INSTANT MODAL POPUP (NO ANIMATION) */
     .modal-overlay {
       display: none;
       position: fixed;
@@ -499,7 +496,6 @@
       color: var(--text-muted);
     }
 
-    /* RESULT SCREEN */
     .result-header {
       text-align: center;
       margin-bottom: 18px;
@@ -607,7 +603,6 @@
 </head>
 <body>
   <main class="app-container">
-    <!-- 1. HALAMAN AWAL -->
     <section id="startScreen" class="screen active">
       <div class="start-header">
         <span class="pill-irodori">IRODORI</span>
@@ -638,7 +633,6 @@
       </div>
     </section>
 
-    <!-- 2. LAYAR KUIS -->
     <section id="quizScreen" class="screen">
       <div class="quiz-top-bar">
         <span id="progressText" class="progress-pill">Soal 1 / 42</span>
@@ -655,7 +649,6 @@
       <div id="optionsContainer" class="options-grid"></div>
     </section>
 
-    <!-- 4. HALAMAN HASIL EVALUASI -->
     <section id="resultScreen" class="screen">
       <div class="result-header">
         <h2 class="result-title">Hasil Evaluasi</h2>
@@ -696,7 +689,6 @@
     </section>
   </main>
 
-  <!-- 3. POPUP PENJELASAN INSTAN -->
   <div id="explanationModal" class="modal-overlay" role="dialog" aria-modal="true">
     <div id="modalBox" class="modal-box">
       <div id="modalStatusBanner" class="modal-status-banner">Benar</div>
@@ -729,4 +721,234 @@
       { kanji: "薬", reading: "くすり", meaning: "obat", exJp: "ごはんのあとで薬を飲みます。", exId: "Minum obat setelah makan.", distractors: ["ねつ", "いしゃ", "からだ"] },
       { kanji: "痛い", reading: "いたい", meaning: "sakit, nyeri", exJp: "あたまが痛いです。", exId: "Kepala saya sakit.", distractors: ["ねむい", "あぶない", "さむい"] },
       { kanji: "病気", reading: "びょうき", meaning: "penyakit", exJp: "病気のときはゆっくり休みます。", exId: "Saat sakit, beristirahatlah dengan tenang.", distractors: ["びょういん", "げんき", "きけん"] },
-      { kanji: "眠い", reading: "ねむい", meaning: "mengant
+      { kanji: "眠い", reading: "ねむい", meaning: "mengantuk", exJp: "きょうはとても眠いです。", exId: "Hari ini saya sangat mengantuk.", distractors: ["いたい", "あぶない", "おもい"] },
+      { kanji: "病院", reading: "びょういん", meaning: "rumah sakit", exJp: "これから病院へ行きます。", exId: "Sekarang saya akan pergi ke rumah sakit.", distractors: ["びょうき", "じゅうしょ", "いしゃ"] },
+      { kanji: "寝る", reading: "ねる", meaning: "tidur, berbaring", exJp: "まいばん11時に寝ます。", exId: "Setiap malam saya tidur pukul 11.", distractors: ["おきる", "あるく", "はしる"] },
+      { kanji: "医者", reading: "いしゃ", meaning: "dokter", exJp: "医者にみてもらいました。", exId: "Saya sudah diperiksa oleh dokter.", distractors: ["くすり", "びょういん", "からだ"] },
+      { kanji: "記入する", reading: "きにゅうする", meaning: "mengisi (formulir/data)", exJp: "ここに名前を記入してください。", exId: "Silakan isi nama di sini.", distractors: ["せっていする", "うんどうする", "けす"] },
+      { kanji: "住所", reading: "じゅうしょ", meaning: "alamat", exJp: "かみに住所を書きます。", exId: "Menulis alamat di kertas.", distractors: ["びょういん", "おんど", "きけん"] },
+      { kanji: "体", reading: "からだ", meaning: "tubuh, badan", exJp: "体に気をつけてください。", exId: "Jaga kesehatan tubuh Anda.", distractors: ["あたま", "かお", "あし"] },
+      { kanji: "足", reading: "あし", meaning: "kaki", exJp: "たくさん歩いて足が痛いです。", exId: "Kaki sakit karena banyak berjalan.", distractors: ["て", "め", "みみ"] },
+      { kanji: "顔", reading: "かお", meaning: "wajah", exJp: "あさ起きて顔をあらいます。", exId: "Bangun pagi lalu mencuci wajah.", distractors: ["あたま", "くち", "こえ"] },
+      { kanji: "手", reading: "て", meaning: "tangan", exJp: "そとから帰ったら手をあらいます。", exId: "Setelah pulang dari luar, mencuci tangan.", distractors: ["め", "あし", "みみ"] },
+      { kanji: "目", reading: "め", meaning: "mata", exJp: "目がつかれました。", exId: "Mata saya lelah.", distractors: ["て", "くち", "みみ"] },
+      { kanji: "起きる", reading: "おきる", meaning: "bangun, terjadi", exJp: "まいあさ6時に起きます。", exId: "Setiap pagi bangun pukul 6.", distractors: ["ねる", "あるく", "すすむ"] },
+      { kanji: "耳", reading: "みみ", meaning: "telinga", exJp: "耳が痛いです。", exId: "Telinga saya sakit.", distractors: ["め", "くち", "かお"] },
+      { kanji: "歩く", reading: "あるく", meaning: "berjalan", exJp: "えきまで10分歩きます。", exId: "Berjalan kaki 10 menit sampai stasiun.", distractors: ["はしる", "おきる", "すすむ"] },
+      { kanji: "口", reading: "くち", meaning: "mulut", exJp: "大きい口をあけてください。", exId: "Silakan buka mulut lebar-lebar.", distractors: ["め", "みみ", "て"] },
+      { kanji: "走る", reading: "はしる", meaning: "berlari", exJp: "こうえんを走ります。", exId: "Berlari di taman.", distractors: ["あるく", "ねる", "あつまる"] },
+      { kanji: "頭", reading: "あたま", meaning: "kepala", exJp: "きのうから頭が痛いです。", exId: "Sejak kemarin kepala sakit.", distractors: ["からだ", "かお", "こえ"] },
+      { kanji: "運動する", reading: "うんどうする", meaning: "berolahraga", exJp: "しゅうまつに運動します。", exId: "Berolahraga di akhir pekan.", distractors: ["きにゅうする", "せっていする", "わける"] },
+      { kanji: "温度", reading: "おんど", meaning: "suhu, temperatur", exJp: "エアコンの温度をさげます。", exId: "Menurunkan suhu AC.", distractors: ["ねつ", "じしん", "たいふう"] },
+      { kanji: "出す", reading: "だす", meaning: "mengeluarkan, mengirim", exJp: "あしたの朝、ごみを出します。", exId: "Besok pagi membuang/mengeluarkan sampah.", distractors: ["すてる", "けす", "わける"] },
+      { kanji: "危険", reading: "きけん", meaning: "bahaya, berbahaya", exJp: "ここは危険ですから入らないでください。", exId: "Di sini berbahaya, jadi jangan masuk.", distractors: ["じしん", "しんぱい", "たいせつ"] },
+      { kanji: "分ける", reading: "わける", meaning: "membagi, memilah", exJp: "ごみを3つに分けます。", exId: "Memilah sampah menjadi 3 bagian.", distractors: ["すてる", "きめる", "だす"] },
+      { kanji: "〜種類", reading: "〜しゅるい", meaning: "jenis, macam (~ jenis)", exJp: "ごみの出し方は4種類あります。", exId: "Cara membuang sampah ada 4 jenis.", distractors: ["〜さい", "〜ばん", "〜かい"] },
+      { kanji: "燃える", reading: "もえる", meaning: "terbakar, menyala", exJp: "きょうは燃えるごみの日です。", exId: "Hari ini hari sampah yang bisa dibakar.", distractors: ["きえる", "すてる", "わける"] },
+      { kanji: "消す", reading: "けす", meaning: "mematikan, menghapus", exJp: "へやを出るとき、でんきを消します。", exId: "Saat keluar kamar, matikan lampu.", distractors: ["だす", "すてる", "きめる"] },
+      { kanji: "決める", reading: "きめる", meaning: "menentukan, memutuskan", exJp: "あつまる場所を決めます。", exId: "Menentukan tempat berkumpul.", distractors: ["わける", "けす", "すすむ"] },
+      { kanji: "捨てる", reading: "すてる", meaning: "membuang", exJp: "ここにごみを捨てないでください。", exId: "Jangan membuang sampah di sini.", distractors: ["だす", "わける", "もえる"] },
+      { kanji: "設定する", reading: "せっていする", meaning: "mengatur, menyetel", exJp: "スマホのアラームを設定します。", exId: "Mengatur alarm ponsel.", distractors: ["きにゅうする", "うんどうする", "きめる"] },
+      { kanji: "地震", reading: "じしん", meaning: "gempa bumi", exJp: "きのうのよる、大きい地震がありました。", exId: "Tadi malam terjadi gempa bumi besar.", distractors: ["たいふう", "きけん", "おんど"] },
+      { kanji: "大切（な）", reading: "たいせつ（な）", meaning: "penting, berharga", exJp: "これはとても大切なものです。", exId: "Ini adalah barang yang sangat penting.", distractors: ["しんぱい（な）", "きけん（な）", "あぶない"] },
+      { kanji: "台風", reading: "たいふう", meaning: "topan, badai tropis", exJp: "あした台風が来ます。", exId: "Besok topan akan datang.", distractors: ["じしん", "おんど", "そと"] },
+      { kanji: "心配（な）", reading: "しんぱい（な）", meaning: "khawatir, cemas", exJp: "かぞくのことが心配です。", exId: "Saya khawatir tentang keluarga.", distractors: ["たいせつ（な）", "きけん（な）", "いたい"] },
+      { kanji: "外", reading: "そと", meaning: "luar", exJp: "台風ですから、外に出ないでください。", exId: "Karena ada topan, jangan keluar rumah.", distractors: ["なか", "うえ", "した"] },
+      { kanji: "集まる", reading: "あつまる", meaning: "berkumpul", exJp: "こうえんにみんなが集まります。", exId: "Semua orang berkumpul di taman.", distractors: ["すすむ", "はしる", "おきる"] },
+      { kanji: "声", reading: "こえ", meaning: "suara", exJp: "大きい声でよんでください。", exId: "Silakan panggil dengan suara keras.", distractors: ["かお", "くち", "みみ"] },
+      { kanji: "進む", reading: "すすむ", meaning: "maju, berlangsung", exJp: "まえに進んでください。", exId: "Silakan maju ke depan.", distractors: ["あつまる", "あるく", "おきる"] },
+      { kanji: "危ない", reading: "あぶない", meaning: "berbahaya, awas", exJp: "あそこは危ないですから気をつけて。", exId: "Di sana berbahaya, jadi berhati-hatilah.", distractors: ["いたい", "ねむい", "たいせつ"] }
+    ];
+
+    let participantName = "";
+    let quizQuestions = [];
+    let currentIndex = 0;
+    let correctAnswers = 0;
+    let wrongAnswers = 0;
+
+    const startScreen = document.getElementById("startScreen");
+    const quizScreen = document.getElementById("quizScreen");
+    const resultScreen = document.getElementById("resultScreen");
+
+    const userNameInput = document.getElementById("userNameInput");
+    const nameError = document.getElementById("nameError");
+    const startBtn = document.getElementById("startBtn");
+
+    const progressText = document.getElementById("progressText");
+    const displayUserName = document.getElementById("displayUserName");
+    const liveScoreText = document.getElementById("liveScoreText");
+    const kanjiPrompt = document.getElementById("kanjiPrompt");
+    const optionsContainer = document.getElementById("optionsContainer");
+
+    const explanationModal = document.getElementById("explanationModal");
+    const modalBox = document.getElementById("modalBox");
+    const modalStatusBanner = document.getElementById("modalStatusBanner");
+    const modalKanji = document.getElementById("modalKanji");
+    const modalReading = document.getElementById("modalReading");
+    const modalMeaning = document.getElementById("modalMeaning");
+    const modalExampleJp = document.getElementById("modalExampleJp");
+    const modalExampleId = document.getElementById("modalExampleId");
+    const understandBtn = document.getElementById("understandBtn");
+
+    const resultUserName = document.getElementById("resultUserName");
+    const finalScoreDisplay = document.getElementById("finalScoreDisplay");
+    const rankTitleDisplay = document.getElementById("rankTitleDisplay");
+    const correctCountDisplay = document.getElementById("correctCountDisplay");
+    const wrongCountDisplay = document.getElementById("wrongCountDisplay");
+    const retryBtn = document.getElementById("retryBtn");
+    const homeBtn = document.getElementById("homeBtn");
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function showScreen(screenEl) {
+      [startScreen, quizScreen, resultScreen].forEach(s => s.classList.remove("active"));
+      screenEl.classList.add("active");
+    }
+
+    function calculateCurrentScore() {
+      if (quizQuestions.length === 0) return 0;
+      return Math.round((correctAnswers / quizQuestions.length) * 100);
+    }
+
+    function startQuiz() {
+      quizQuestions = shuffleArray(KANJI_BANK);
+      currentIndex = 0;
+      correctAnswers = 0;
+      wrongAnswers = 0;
+      displayUserName.textContent = participantName;
+      showScreen(quizScreen);
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const total = quizQuestions.length;
+      const item = quizQuestions[currentIndex];
+
+      progressText.textContent = "Soal " + (currentIndex + 1) + " / " + total;
+      liveScoreText.textContent = "Skor: " + calculateCurrentScore();
+      kanjiPrompt.textContent = item.kanji;
+
+      const choices = shuffleArray([item.reading, ...item.distractors]);
+      const letters = ["A", "B", "C", "D"];
+
+      optionsContainer.innerHTML = "";
+      choices.forEach((choiceText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+
+        const badge = document.createElement("span");
+        badge.className = "option-letter";
+        badge.textContent = letters[idx];
+
+        const label = document.createElement("span");
+        label.className = "option-text";
+        label.textContent = choiceText;
+
+        btn.appendChild(badge);
+        btn.appendChild(label);
+        btn.addEventListener("click", () => handleAnswer(choiceText));
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    function handleAnswer(selectedReading) {
+      const item = quizQuestions[currentIndex];
+      const isCorrect = selectedReading === item.reading;
+
+      const buttons = optionsContainer.querySelectorAll(".option-btn");
+      buttons.forEach(b => (b.disabled = true));
+
+      if (isCorrect) {
+        correctAnswers++;
+        modalBox.classList.remove("is-wrong");
+        modalBox.classList.add("is-correct");
+        modalStatusBanner.textContent = "Benar";
+      } else {
+        wrongAnswers++;
+        modalBox.classList.remove("is-correct");
+        modalBox.classList.add("is-wrong");
+        modalStatusBanner.textContent = "Salah";
+      }
+
+      liveScoreText.textContent = "Skor: " + calculateCurrentScore();
+
+      modalKanji.textContent = item.kanji;
+      modalReading.textContent = item.reading;
+      modalMeaning.textContent = item.meaning;
+      modalExampleJp.textContent = item.exJp;
+      modalExampleId.textContent = item.exId;
+
+      explanationModal.classList.add("open");
+    }
+
+    function handleNext() {
+      explanationModal.classList.remove("open");
+      currentIndex++;
+
+      if (currentIndex < quizQuestions.length) {
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function showResults() {
+      const total = quizQuestions.length;
+      const finalScore = Math.round((correctAnswers / total) * 100);
+
+      let rank = "Nyuumon";
+      if (finalScore >= 85) {
+        rank = "King";
+      } else if (finalScore >= 60) {
+        rank = "Senpai";
+      }
+
+      resultUserName.textContent = participantName;
+      finalScoreDisplay.textContent = finalScore;
+      rankTitleDisplay.textContent = rank;
+      correctCountDisplay.textContent = correctAnswers;
+      wrongCountDisplay.textContent = wrongAnswers;
+
+      showScreen(resultScreen);
+    }
+
+    startBtn.addEventListener("click", () => {
+      const val = userNameInput.value.trim();
+      if (!val) {
+        nameError.classList.add("visible");
+        userNameInput.focus();
+        return;
+      }
+      nameError.classList.remove("visible");
+      participantName = val;
+      startQuiz();
+    });
+
+    userNameInput.addEventListener("input", () => {
+      if (userNameInput.value.trim()) {
+        nameError.classList.remove("visible");
+      }
+    });
+
+    userNameInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        startBtn.click();
+      }
+    });
+
+    understandBtn.addEventListener("click", handleNext);
+    retryBtn.addEventListener("click", startQuiz);
+    homeBtn.addEventListener("click", () => {
+      showScreen(startScreen);
+    });
+  </script>
+</body>
+</html>
