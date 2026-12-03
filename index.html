@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>KUIS KANJI IRODORI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #F4F7FB;
+      --bg-card: #FFFFFF;
+      --text-main: #1E293B;
+      --text-muted: #64748B;
+      --accent: #2563EB;
+      --accent-hover: #1D4ED8;
+      --accent-soft: #EFF6FF;
+      --border-subtle: #E2E8F0;
+      --shadow-soft: 0 10px 30px -5px rgba(15, 23, 42, 0.06), 0 4px 12px -2px rgba(15, 23, 42, 0.03);
+
+      --correct-bg: #ECFDF5;
+      --correct-border: #6EE7B7;
+      --correct-badge: #059669;
+      --correct-text: #065F46;
+
+      --wrong-bg: #FEF2F2;
+      --wrong-border: #FCA5A5;
+      --wrong-badge: #DC2626;
+      --wrong-text: #991B1B;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 480px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      box-shadow: var(--shadow-soft);
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      max-height: 100%;
+    }
+
+    .screen {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    /* START SCREEN */
+    .start-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .top-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid #DBEAFE;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .kanji-logo-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(145deg, #EFF6FF 0%, #DBEAFE 100%);
+      border: 1px solid #BFDBFE;
+      border-radius: 16px;
+      padding: 12px 24px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08);
+    }
+
+    .kanji-logo-text {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--accent);
+      writing-mode: horizontal-tb;
+      white-space: nowrap;
+      line-height: 1.1;
+      letter-spacing: 0.08em;
+    }
+
+    .main-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .sub-title {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+      width: 100%;
+    }
+
+    .input-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .input-label span {
+      font-family: 'Noto Sans JP', sans-serif;
+      color: var(--accent);
+    }
+
+    .name-input {
+      width: 100%;
+      padding: 13px 15px;
+      font-size: 0.98rem;
+      font-family: inherit;
+      color: var(--text-main);
+      background: #F8FAFC;
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 14px;
+      outline: none;
+    }
+
+    .name-input:focus {
+      background: #FFFFFF;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .error-msg {
+      display: none;
+      font-size: 0.78rem;
+      color: #DC2626;
+      font-weight: 600;
+      margin-top: 6px;
+    }
+
+    .error-msg.visible {
+      display: block;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px 18px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      font-family: inherit;
+      color: #FFFFFF;
+      background: var(--accent);
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.99);
+    }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 13px 18px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      font-family: inherit;
+      color: var(--text-main);
+      background: #F8FAFC;
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: #F1F5F9;
+    }
+
+    .footer-credit {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .ig-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: fit-content;
+      padding: 5px 12px;
+      background: #F8FAFC;
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      user-select: none;
+    }
+
+    .ig-badge svg {
+      width: 13px;
+      height: 13px;
+      stroke: var(--text-muted);
+      fill: none;
+      stroke-width: 2;
+      flex-shrink: 0;
+    }
+
+    /* QUIZ SCREEN */
+    .quiz-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 14px;
+      font-size: 0.8rem;
+    }
+
+    .progress-pill {
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 11px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+
+    .player-info {
+      font-weight: 600;
+      color: var(--text-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 150px;
+    }
+
+    .live-score {
+      font-weight: 700;
+      color: var(--text-main);
+      background: #F8FAFC;
+      border: 1px solid var(--border-subtle);
+      padding: 5px 10px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+
+    .question-box {
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+      background: #F8FAFC;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 18px;
+      padding: 22px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 124px;
+      overflow: hidden;
+    }
+
+    .question-hint {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      letter-spacing: 0.02em;
+    }
+
+    .kanji-prompt {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: clamp(1.75rem, 7vw, 2.75rem);
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.25;
+      max-width: 100%;
+      width: 100%;
+      box-sizing: border-box;
+      overflow-wrap: break-word;
+      word-break: break-word;
+      padding: 0 4px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 12px 14px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 14px;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      color: var(--text-main);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: #F1F5F9;
+      color: var(--text-main);
+      font-size: 0.82rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .option-btn:hover:not(:disabled) .option-letter {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .option-text {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.3;
+      word-break: break-word;
+    }
+
+    /* INSTANT POPUP MODAL (NO ANIMATION / NO TRANSITION) */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9999;
+      animation: none !important;
+      transition: none !important;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      border-radius: 20px;
+      padding: 20px;
+      border: 2px solid var(--border-subtle);
+      background: #FFFFFF;
+      box-shadow: 0 20px 35px -10px rgba(15, 23, 42, 0.2);
+      animation: none !important;
+      transition: none !important;
+    }
+
+    .modal-card.is-correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+    }
+
+    .modal-card.is-wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+    }
+
+    .modal-status-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .status-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      padding: 5px 14px;
+      border-radius: 999px;
+      color: #FFFFFF;
+    }
+
+    .modal-card.is-correct .status-label {
+      background: var(--correct-badge);
+    }
+
+    .modal-card.is-wrong .status-label {
+      background: var(--wrong-badge);
+    }
+
+    .modal-detail-box {
+      background: #FFFFFF;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 14px;
+      padding: 15px;
+      margin-bottom: 16px;
+    }
+
+    .modal-kanji-row {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .modal-kanji {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.25;
+      max-width: 100%;
+      overflow-wrap: break-word;
+    }
+
+    .modal-reading {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 4px;
+    }
+
+    .modal-meaning {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-top: 4px;
+    }
+
+    .modal-example {
+      background: #F8FAFC;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+    }
+
+    .example-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .example-jp {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 2px;
+      line-height: 1.4;
+    }
+
+    .example-id {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    /* RESULT SCREEN */
+    .result-header {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .result-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .result-user {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .score-card {
+      background: #F8FAFC;
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 20px 16px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .score-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .score-number {
+      font-size: 2.85rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.05;
+      margin-bottom: 10px;
+    }
+
+    .rank-badge {
+      display: inline-block;
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .rank-nyuumon {
+      background: #FEF3C7;
+      color: #92400E;
+      border: 1px solid #FDE68A;
+    }
+
+    .rank-senpai {
+      background: #DBEAFE;
+      color: #1E40AF;
+      border: 1px solid #BFDBFE;
+    }
+
+    .rank-king {
+      background: #D1FAE5;
+      color: #065F46;
+      border: 1px solid #A7F3D0;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stat-box {
+      background: #FFFFFF;
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .stat-val.green {
+      color: #059669;
+    }
+
+    .stat-val.red {
+      color: #DC2626;
+    }
+
+    .stat-name {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .result-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (max-height: 640px) {
+      .app-container {
+        padding: 16px 16px;
+      }
+      .question-box {
+        min-height: 98px;
+        padding: 14px 12px;
+        margin-bottom: 12px;
+      }
+      .option-btn {
+        padding: 10px 12px;
+      }
+      .options-grid {
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="app-container">
+    <!-- 1. START SCREEN -->
+    <section id="start-screen" class="screen active">
+      <div class="start-header">
+        <div class="top-pill">IRODORI</div>
+        <div class="kanji-logo-box">
+          <span class="kanji-logo-text">漢字</span>
+        </div>
+        <h1 class="main-title">KUIS KANJI IRODORI</h1>
+        <p class="sub-title">Persiapan Shiken Step 14</p>
+      </div>
+
+      <div class="form-group">
+        <label for="username-input" class="input-label"><span>名前</span> • Masukkan Nama Kamu</label>
+        <input type="text" id="username-input" class="name-input" autocomplete="off" />
+        <p id="name-error" class="error-msg">Silakan isi nama kamu terlebih dahulu sebelum mulai.</p>
+      </div>
+
+      <button type="button" id="start-btn" class="btn-primary">Mulai Latihan Kanji</button>
+
+      <div class="footer-credit">
+        <div class="ig-badge">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+          <span>@ksmrr_</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. QUIZ SCREEN -->
+    <section id="quiz-screen" class="screen">
+      <div class="quiz-top-bar">
+        <span id="progress-text" class="progress-pill">Soal 1 / 42</span>
+        <span id="player-display" class="player-info">Peserta</span>
+        <span id="score-display" class="live-score">Benar: 0</span>
+      </div>
+
+      <div class="question-box">
+        <span class="question-hint">Pilih cara baca Hiragana yang tepat</span>
+        <div id="kanji-display" class="kanji-prompt">熱</div>
+      </div>
+
+      <div id="options-container" class="options-grid"></div>
+    </section>
+
+    <!-- 4. RESULT SCREEN -->
+    <section id="result-screen" class="screen">
+      <div class="result-header">
+        <h2 class="result-title">Hasil Evaluasi</h2>
+        <p id="result-player-name" class="result-user">Peserta</p>
+      </div>
+
+      <div class="score-card">
+        <div class="score-label">Skor Akhir</div>
+        <div id="final-score" class="score-number">0</div>
+        <div id="rank-badge" class="rank-badge rank-nyuumon">Nyuumon</div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-box">
+          <div id="total-correct" class="stat-val green">0</div>
+          <div class="stat-name">Jawaban Benar</div>
+        </div>
+        <div class="stat-box">
+          <div id="total-wrong" class="stat-val red">0</div>
+          <div class="stat-name">Jawaban Salah</div>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button type="button" id="retry-btn" class="btn-primary">Ulangi Kuis</button>
+        <button type="button" id="home-btn" class="btn-secondary">Kembali ke Halaman Awal</button>
+      </div>
+
+      <div class="footer-credit">
+        <div class="ig-badge">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+          <span>@ksmrr_</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 3. INSTANT EXPLANATION POPUP MODAL -->
+  <div id="explanation-modal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div id="modal-card" class="modal-card">
+      <div class="modal-status-header">
+        <span id="modal-status-label" class="status-label">Benar</span>
+      </div>
+
+      <div class="modal-detail-box">
+        <div class="modal-kanji-row">
+          <div id="modal-kanji" class="modal-kanji">熱</div>
+          <div id="modal-reading" class="modal-reading">ねつ</div>
+          <div id="modal-meaning" class="modal-meaning">panas, demam</div>
+        </div>
+
+        <div class="modal-example">
+          <div class="example-tag">Contoh Kalimat</div>
+          <div id="modal-example-jp" class="example-jp">熱があります。</div>
+          <div id="modal-example-id" class="example-id">Saya mengalami demam.</div>
+        </div>
+      </div>
+
+      <button type="button" id="next-btn" class="btn-primary">Mengerti</button>
+    </div>
+  </div>
+
+  <script>
+    const KANJI_BANK = [
+      {
+        kanji: "熱",
+        reading: "ねつ",
+        meaning: "panas, demam",
+        distractors: ["くすり", "おんど", "かぜ"],
+        exampleJp: "きのうから熱があります。",
+        exampleId: "Saya mengalami demam sejak kemarin."
+      },
+      {
+        kanji: "〜才",
+        reading: "〜さい",
+        meaning: "umur ~ tahun",
+        distractors: ["〜ねん", "〜がつ", "〜かい"],
+        exampleJp: "わたしは20才です。",
+        exampleId: "Saya berumur 20 tahun."
+      },
+      {
+        kanji: "薬",
+        reading: "くすり",
+        meaning: "obat",
+        distractors: ["ねつ", "いしゃ", "びょうき"],
+        exampleJp: "ごはんのあとで薬をのみます。",
+        exampleId: "Saya minum obat setelah makan."
+      },
+      {
+        kanji: "痛い",
+        reading: "いたい",
+        meaning: "sakit, nyeri",
+        distractors: ["ねむい", "あぶない", "つらい"],
+        exampleJp: "あたまがとても痛いです。",
+        exampleId: "Kepala saya terasa sangat sakit."
+      },
+      {
+        kanji: "病気",
+        reading: "びょうき",
+        meaning: "penyakit",
+        distractors: ["びょういん", "げんき", "きけん"],
+        exampleJp: "病気のときはゆっくりやすみます。",
+        exampleId: "Saat sakit, beristirahatlah dengan tenang."
+      },
+      {
+        kanji: "眠い",
+        reading: "ねむい",
+        meaning: "mengantuk",
+        distractors: ["いたい", "さむい", "あつい"],
+        exampleJp: "きょうはとても眠いです。",
+        exampleId: "Hari ini saya sangat mengantuk."
+      },
+      {
+        kanji: "病院",
+        reading: "びょういん",
+        meaning: "rumah sakit",
+        distractors: ["びょうき", "いしゃ", "がっこう"],
+        exampleJp: "あした病院へ行きます。",
+        exampleId: "Besok saya pergi ke rumah sakit."
+      },
+      {
+        kanji: "寝る",
+        reading: "ねる",
+        meaning: "tidur, berbaring",
+        distractors: ["おきる", "あるく", "はしる"],
+        exampleJp: "まいにち11じに寝ます。",
+        exampleId: "Setiap hari saya tidur pada pukul 11."
+      },
+      {
+        kanji: "医者",
+        reading: "いしゃ",
+        meaning: "dokter",
+        distractors: ["びょういん", "くすり", "かいしゃ"],
+        exampleJp: "医者にみてもらいました。",
+        exampleId: "Saya sudah diperiksa oleh dokter."
+      },
+      {
+        kanji: "記入する",
+        reading: "きにゅうする",
+        meaning: "mengisi (formulir/data)",
+        distractors: ["せっていする", "うんどうする", "れんしゅうする"],
+        exampleJp: "ここになまえを記入してください。",
+        exampleId: "Silakan isi nama Anda di sini."
+      },
+      {
+        kanji: "住所",
+        reading: "じゅうしょ",
+        meaning: "alamat",
+        distractors: ["ばしょ", "きにゅう", "でんわ"],
+        exampleJp: "かみに住所をかきます。",
+        exampleId: "Saya menulis alamat di kertas."
+      },
+      {
+        kanji: "体",
+        reading: "からだ",
+        meaning: "tubuh, badan",
+        distractors: ["あたま", "こころ", "ちから"],
+        exampleJp: "体に気をつけてください。",
+        exampleId: "Tolong jaga kesehatan tubuh Anda."
+      },
+      {
+        kanji: "足",
+        reading: "あし",
+        meaning: "kaki",
+        distractors: ["て", "め", "みみ"],
+        exampleJp: "たくさんあるいて足がいたいです。",
+        exampleId: "Kaki saya sakit karena banyak berjalan."
+      },
+      {
+        kanji: "顔",
+        reading: "かお",
+        meaning: "wajah",
+        distractors: ["あたま", "くち", "こえ"],
+        exampleJp: "あさおきて顔をあらいます。",
+        exampleId: "Bangun pagi lalu mencuci wajah."
+      },
+      {
+        kanji: "手",
+        reading: "て",
+        meaning: "tangan",
+        distractors: ["あし", "め", "くち"],
+        exampleJp: "そとからかえったら手をあらいます。",
+        exampleId: "Setelah pulang dari luar, cuci tangan."
+      },
+      {
+        kanji: "目",
+        reading: "め",
+        meaning: "mata",
+        distractors: ["みみ", "くち", "て"],
+        exampleJp: "パソコンをみて目が疲れました。",
+        exampleId: "Mata saya lelah karena melihat komputer."
+      },
+      {
+        kanji: "起きる",
+        reading: "おきる",
+        meaning: "bangun, terjadi",
+        distractors: ["ねる", "あるく", "すてる"],
+        exampleJp: "まいあさ6じに起きます。",
+        exampleId: "Setiap pagi saya bangun pukul 6."
+      },
+      {
+        kanji: "耳",
+        reading: "みみ",
+        meaning: "telinga",
+        distractors: ["め", "くち", "かお"],
+        exampleJp: "耳がいたいです。",
+        exampleId: "Telinga saya sakit."
+      },
+      {
+        kanji: "歩く",
+        reading: "あるく",
+        meaning: "berjalan",
+        distractors: ["はしる", "おきる", "すすむ"],
+        exampleJp: "えきまで10ぷん歩きます。",
+        exampleId: "Berjalan kaki 10 menit sampai ke stasiun."
+      },
+      {
+        kanji: "口",
+        reading: "くち",
+        meaning: "mulut",
+        distractors: ["め", "みみ", "て"],
+        exampleJp: "おおきい口をあけてください。",
+        exampleId: "Silakan buka mulut lebar-lebar."
+      },
+      {
+        kanji: "走る",
+        reading: "はしる",
+        meaning: "berlari",
+        distractors: ["あるく", "おきる", "だす"],
+        exampleJp: "あさこうえんを走ります。",
+        exampleId: "Pagi hari saya berlari di taman."
+      },
+      {
+        kanji: "頭",
+        reading: "あたま",
+        meaning: "kepala",
+        distractors: ["からだ", "かお", "こえ"],
+        exampleJp: "きのうから頭がいたいです。",
+        exampleId: "Sejak kemarin kepala saya sakit."
+      },
+      {
+        kanji: "運動する",
+        reading: "うんどうする",
+        meaning: "berolahraga",
+        distractors: ["きにゅうする", "せっていする", "さんぽする"],
+        exampleJp: "しゅうまつに運動します。",
+        exampleId: "Saya berolahraga pada akhir pekan."
+      },
+      {
+        kanji: "温度",
+        reading: "おんど",
+        meaning: "suhu, temperatur",
+        distractors: ["ねつ", "てんき", "たいふう"],
+        exampleJp: "へやの温度をさげます。",
+        exampleId: "Saya menurunkan suhu ruangan."
+      },
+      {
+        kanji: "出す",
+        reading: "だす",
+        meaning: "mengeluarkan, mengirim",
+        distractors: ["すてる", "けす", "わける"],
+        exampleJp: "あしたのあさごみをだします。",
+        exampleId: "Besok pagi saya mengeluarkan sampah."
+      },
+      {
+        kanji: "危険",
+        reading: "きけん",
+        meaning: "bahaya, berbahaya",
+        distractors: ["しんぱい", "たいせつ", "じしん"],
+        exampleJp: "ここは危険ですから入らないでください。",
+        exampleId: "Karena di sini berbahaya, jangan masuk."
+      },
+      {
+        kanji: "分ける",
+        reading: "わける",
+        meaning: "membagi, memilah",
+        distractors: ["すてる", "きめる", "だす"],
+        exampleJp: "もえるごみともえないごみを分けます。",
+        exampleId: "Memilah sampah yang bisa dibakar dan tidak bisa dibakar."
+      },
+      {
+        kanji: "〜種類",
+        reading: "〜しゅるい",
+        meaning: "jenis, macam (~ jenis)",
+        distractors: ["〜ばん", "〜かい", "〜さい"],
+        exampleJp: "ごみのわけるほうほうは3種類あります。",
+        exampleId: "Cara memilah sampah ada 3 jenis."
+      },
+      {
+        kanji: "燃える",
+        reading: "もえる",
+        meaning: "terbakar, menyala",
+        distractors: ["きえる", "すてる", "わける"],
+        exampleJp: "これは燃えるごみです。",
+        exampleId: "Ini adalah sampah yang bisa dibakar."
+      },
+      {
+        kanji: "消す",
+        reading: "けす",
+        meaning: "mematikan, menghapus",
+        distractors: ["だす", "すてる", "きめる"],
+        exampleJp: "へやをでるときでんきを消します。",
+        exampleId: "Saat keluar ruangan, matikan lampu."
+      },
+      {
+        kanji: "決める",
+        reading: "きめる",
+        meaning: "menentukan, memutuskan",
+        distractors: ["わける", "あつまる", "すすむ"],
+        exampleJp: "みんなでばしょを決めます。",
+        exampleId: "Menentukan tempat bersama semuanya."
+      },
+      {
+        kanji: "捨てる",
+        reading: "すてる",
+        meaning: "membuang",
+        distractors: ["だす", "わける", "けす"],
+        exampleJp: "ごみばこにごみを捨てます。",
+        exampleId: "Membuang sampah ke tempat sampah."
+      },
+      {
+        kanji: "設定する",
+        reading: "せっていする",
+        meaning: "mengatur, menyetel",
+        distractors: ["きにゅうする", "うんどうする", "じゅんびする"],
+        exampleJp: "エアコンのおんどを設定します。",
+        exampleId: "Mengatur suhu AC."
+      },
+      {
+        kanji: "地震",
+        reading: "じしん",
+        meaning: "gempa bumi",
+        distractors: ["たいふう", "きけん", "しんぱい"],
+        exampleJp: "きのうのよるおおきい地震がありました。",
+        exampleId: "Tadi malam terjadi gempa bumi yang besar."
+      },
+      {
+        kanji: "大切（な）",
+        reading: "たいせつ（な）",
+        meaning: "penting, berharga",
+        distractors: ["しんぱい（な）", "きけん（な）", "げんき（な）"],
+        exampleJp: "みずはとても大切なものです。",
+        exampleId: "Air adalah hal yang sangat penting."
+      },
+      {
+        kanji: "台風",
+        reading: "たいふう",
+        meaning: "topan, badai tropis",
+        distractors: ["じしん", "おんど", "てんき"],
+        exampleJp: "あした台風がきます。",
+        exampleId: "Besok topan akan datang."
+      },
+      {
+        kanji: "心配（な）",
+        reading: "しんぱい（な）",
+        meaning: "khawatir, cemas",
+        distractors: ["たいせつ（な）", "きけん（な）", "あんしん（な）"],
+        exampleJp: "かぞくのことが心配です。",
+        exampleId: "Saya khawatir tentang keluarga saya."
+      },
+      {
+        kanji: "外",
+        reading: "そと",
+        meaning: "luar",
+        distractors: ["なか", "うえ", "した"],
+        exampleJp: "たいふうのときは外にでないでください。",
+        exampleId: "Saat terjadi topan, jangan keluar rumah."
+      },
+      {
+        kanji: "集まる",
+        reading: "あつまる",
+        meaning: "berkumpul",
+        distractors: ["すすむ", "きめる", "おきる"],
+        exampleJp: "こうえんにみんなが集まります。",
+        exampleId: "Semua orang berkumpul di taman."
+      },
+      {
+        kanji: "声",
+        reading: "こえ",
+        meaning: "suara",
+        distractors: ["おと", "くち", "みみ"],
+        exampleJp: "おおきい声ではなしてください。",
+        exampleId: "Silakan berbicara dengan suara yang besar."
+      },
+      {
+        kanji: "進む",
+        reading: "すすむ",
+        meaning: "maju, berlangsung",
+        distractors: ["あつまる", "あるく", "はしる"],
+        exampleJp: "まえに進んでください。",
+        exampleId: "Silakan maju ke depan."
+      },
+      {
+        kanji: "危ない",
+        reading: "あぶない",
+        meaning: "berbahaya, awas",
+        distractors: ["いたい", "ねむい", "はやい"],
+        exampleJp: "くるまがきますから危ないです。",
+        exampleId: "Berbahaya karena ada mobil datang."
+      }
+    ];
+
+    let shuffledQuestions = [];
+    let currentIndex = 0;
+    let correctCount = 0;
+    let userName = "";
+
+    const startScreen = document.getElementById("start-screen");
+    const quizScreen = document.getElementById("quiz-screen");
+    const resultScreen = document.getElementById("result-screen");
+
+    const usernameInput = document.getElementById("username-input");
+    const nameError = document.getElementById("name-error");
+    const startBtn = document.getElementById("start-btn");
+
+    const progressText = document.getElementById("progress-text");
+    const playerDisplay = document.getElementById("player-display");
+    const scoreDisplay = document.getElementById("score-display");
+    const kanjiDisplay = document.getElementById("kanji-display");
+    const optionsContainer = document.getElementById("options-container");
+
+    const explanationModal = document.getElementById("explanation-modal");
+    const modalCard = document.getElementById("modal-card");
+    const modalStatusLabel = document.getElementById("modal-status-label");
+    const modalKanji = document.getElementById("modal-kanji");
+    const modalReading = document.getElementById("modal-reading");
+    const modalMeaning = document.getElementById("modal-meaning");
+    const modalExampleJp = document.getElementById("modal-example-jp");
+    const modalExampleId = document.getElementById("modal-example-id");
+    const nextBtn = document.getElementById("next-btn");
+
+    const resultPlayerName = document.getElementById("result-player-name");
+    const finalScoreEl = document.getElementById("final-score");
+    const rankBadge = document.getElementById("rank-badge");
+    const totalCorrectEl = document.getElementById("total-correct");
+    const totalWrongEl = document.getElementById("total-wrong");
+    const retryBtn = document.getElementById("retry-btn");
+    const homeBtn = document.getElementById("home-btn");
+
+    function shuffleArray(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function showScreen(screenEl) {
+      startScreen.classList.remove("active");
+      quizScreen.classList.remove("active");
+      resultScreen.classList.remove("active");
+      screenEl.classList.add("active");
+    }
+
+    function startQuiz() {
+      const inputVal = usernameInput.value.trim();
+      if (!inputVal) {
+        nameError.classList.add("visible");
+        usernameInput.focus();
+        return;
+      }
+      nameError.classList.remove("visible");
+      userName = inputVal;
+
+      shuffledQuestions = shuffleArray(KANJI_BANK);
+      currentIndex = 0;
+      correctCount = 0;
+
+      playerDisplay.textContent = userName;
+      showScreen(quizScreen);
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const total = shuffledQuestions.length;
+      const currentItem = shuffledQuestions[currentIndex];
+
+      progressText.textContent = `Soal ${currentIndex + 1} / ${total}`;
+      scoreDisplay.textContent = `Benar: ${correctCount}`;
+      kanjiDisplay.textContent = currentItem.kanji;
+
+      const choices = shuffleArray([currentItem.reading, ...currentItem.distractors]);
+      const letters = ["A", "B", "C", "D"];
+
+      optionsContainer.innerHTML = "";
+      choices.forEach((choiceText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.innerHTML = `
+          <span class="option-letter">${letters[idx]}</span>
+          <span class="option-text">${choiceText}</span>
+        `;
+        btn.addEventListener("click", () => handleAnswer(choiceText, currentItem));
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    function handleAnswer(selectedReading, item) {
+      const allBtns = optionsContainer.querySelectorAll(".option-btn");
+      allBtns.forEach(b => (b.disabled = true));
+
+      const isCorrect = selectedReading === item.reading;
+      if (isCorrect) {
+        correctCount++;
+        scoreDisplay.textContent = `Benar: ${correctCount}`;
+      }
+
+      modalCard.classList.remove("is-correct", "is-wrong");
+      if (isCorrect) {
+        modalCard.classList.add("is-correct");
+        modalStatusLabel.textContent = "Benar";
+      } else {
+        modalCard.classList.add("is-wrong");
+        modalStatusLabel.textContent = "Salah";
+      }
+
+      modalKanji.textContent = item.kanji;
+      modalReading.textContent = item.reading;
+      modalMeaning.textContent = item.meaning;
+      modalExampleJp.textContent = item.exampleJp;
+      modalExampleId.textContent = item.exampleId;
+
+      explanationModal.classList.add("open");
+    }
+
+    function handleNext() {
+      explanationModal.classList.remove("open");
+      currentIndex++;
+
+      if (currentIndex < shuffledQuestions.length) {
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function showResults() {
+      const total = shuffledQuestions.length;
+      const wrongCount = total - correctCount;
+      const percentage = Math.round((correctCount / total) * 100);
+
+      resultPlayerName.textContent = userName;
+      finalScoreEl.textContent = percentage;
+      totalCorrectEl.textContent = correctCount;
+      totalWrongEl.textContent = wrongCount;
+
+      rankBadge.className = "rank-badge";
+      if (percentage >= 95) {
+        rankBadge.textContent = "King";
+        rankBadge.classList.add("rank-king");
+      } else if (percentage >= 60) {
+        rankBadge.textContent = "Senpai";
+        rankBadge.classList.add("rank-senpai");
+      } else {
+        rankBadge.textContent = "Nyuumon";
+        rankBadge.classList.add("rank-nyuumon");
+      }
+
+      showScreen(resultScreen);
+    }
+
+    startBtn.addEventListener("click", startQuiz);
+
+    usernameInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        startQuiz();
+      }
+    });
+
+    usernameInput.addEventListener("input", () => {
+      if (usernameInput.value.trim()) {
+        nameError.classList.remove("visible");
+      }
+    });
+
+    nextBtn.addEventListener("click", handleNext);
+
+    retryBtn.addEventListener("click", () => {
+      shuffledQuestions = shuffleArray(KANJI_BANK);
+      currentIndex = 0;
+      correctCount = 0;
+      showScreen(quizScreen);
+      renderQuestion();
+    });
+
+    homeBtn.addEventListener("click", () => {
+      explanationModal.classList.remove("open");
+      showScreen(startScreen);
+    });
+  </script>
+</body>
+</html>
