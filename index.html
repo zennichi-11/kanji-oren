@@ -615,11 +615,11 @@
 
       <div class="form-group">
         <label for="userNameInput" class="nama-label">名前</label>
-        <input type="text" id="userNameInput" class="name-input" autocomplete="off" />
+        <input type="text" id="userNameInput" class="name-input" autocomplete="off" oninput="sembunyikanError()" onkeydown="if(event.key==='Enter'){mulaiKuis();}" />
         <p id="nameError" class="error-msg">Silakan isi nama terlebih dahulu.</p>
       </div>
 
-      <button type="button" id="startBtn" class="btn-primary">Mulai Latihan Kanji</button>
+      <button type="button" id="startBtn" class="btn-primary" onclick="mulaiKuis()">Mulai Latihan Kanji</button>
 
       <div class="badge-wrapper">
         <div class="ig-badge">
@@ -672,8 +672,8 @@
       </div>
 
       <div class="result-actions">
-        <button type="button" id="retryBtn" class="btn-primary">Ulangi Latihan</button>
-        <button type="button" id="homeBtn" class="btn-secondary">Kembali ke Halaman Awal</button>
+        <button type="button" class="btn-primary" onclick="ulangKuis()">Ulangi Latihan</button>
+        <button type="button" class="btn-secondary" onclick="kembaliAwal()">Kembali ke Halaman Awal</button>
       </div>
 
       <div class="badge-wrapper">
@@ -709,13 +709,13 @@
           <div id="modalExampleId" class="modal-example-id"></div>
         </div>
 
-        <button type="button" id="understandBtn" class="btn-primary">Mengerti</button>
+        <button type="button" class="btn-primary" onclick="lanjutSoal()">Mengerti</button>
       </div>
     </div>
   </div>
 
   <script>
-    const KANJI_BANK = [
+    var KANJI_BANK = [
       { kanji: "熱", reading: "ねつ", meaning: "panas, demam", exJp: "きのうから熱があります。", exId: "Sejak kemarin saya demam.", distractors: ["くすり", "おんど", "こえ"] },
       { kanji: "〜才", reading: "〜さい", meaning: "umur ~ tahun", exJp: "わたしは25才です。", exId: "Saya berumur 25 tahun.", distractors: ["〜しゅるい", "〜にん", "〜かい"] },
       { kanji: "薬", reading: "くすり", meaning: "obat", exJp: "ごはんのあとで薬を飲みます。", exId: "Minum obat setelah makan.", distractors: ["ねつ", "いしゃ", "からだ"] },
@@ -760,195 +760,170 @@
       { kanji: "危ない", reading: "あぶない", meaning: "berbahaya, awas", exJp: "あそこは危ないですから気をつけて。", exId: "Di sana berbahaya, jadi berhati-hatilah.", distractors: ["いたい", "ねむい", "たいせつ"] }
     ];
 
-    let participantName = "";
-    let quizQuestions = [];
-    let currentIndex = 0;
-    let correctAnswers = 0;
-    let wrongAnswers = 0;
+    var participantName = "";
+    var quizQuestions = [];
+    var currentIndex = 0;
+    var correctAnswers = 0;
+    var wrongAnswers = 0;
 
-    const startScreen = document.getElementById("startScreen");
-    const quizScreen = document.getElementById("quizScreen");
-    const resultScreen = document.getElementById("resultScreen");
-
-    const userNameInput = document.getElementById("userNameInput");
-    const nameError = document.getElementById("nameError");
-    const startBtn = document.getElementById("startBtn");
-
-    const progressText = document.getElementById("progressText");
-    const displayUserName = document.getElementById("displayUserName");
-    const liveScoreText = document.getElementById("liveScoreText");
-    const kanjiPrompt = document.getElementById("kanjiPrompt");
-    const optionsContainer = document.getElementById("optionsContainer");
-
-    const explanationModal = document.getElementById("explanationModal");
-    const modalBox = document.getElementById("modalBox");
-    const modalStatusBanner = document.getElementById("modalStatusBanner");
-    const modalKanji = document.getElementById("modalKanji");
-    const modalReading = document.getElementById("modalReading");
-    const modalMeaning = document.getElementById("modalMeaning");
-    const modalExampleJp = document.getElementById("modalExampleJp");
-    const modalExampleId = document.getElementById("modalExampleId");
-    const understandBtn = document.getElementById("understandBtn");
-
-    const resultUserName = document.getElementById("resultUserName");
-    const finalScoreDisplay = document.getElementById("finalScoreDisplay");
-    const rankTitleDisplay = document.getElementById("rankTitleDisplay");
-    const correctCountDisplay = document.getElementById("correctCountDisplay");
-    const wrongCountDisplay = document.getElementById("wrongCountDisplay");
-    const retryBtn = document.getElementById("retryBtn");
-    const homeBtn = document.getElementById("homeBtn");
-
-    function shuffleArray(arr) {
-      const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
+    function acakArray(arr) {
+      var copy = arr.slice();
+      for (var i = copy.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var temp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = temp;
       }
       return copy;
     }
 
-    function showScreen(screenEl) {
-      [startScreen, quizScreen, resultScreen].forEach(s => s.classList.remove("active"));
-      screenEl.classList.add("active");
+    function tampilkanLayar(idLayar) {
+      document.getElementById("startScreen").classList.remove("active");
+      document.getElementById("quizScreen").classList.remove("active");
+      document.getElementById("resultScreen").classList.remove("active");
+      document.getElementById(idLayar).classList.add("active");
     }
 
-    function calculateCurrentScore() {
+    function sembunyikanError() {
+      var input = document.getElementById("userNameInput");
+      if (input.value.trim() !== "") {
+        document.getElementById("nameError").classList.remove("visible");
+      }
+    }
+
+    function hitungSkor() {
       if (quizQuestions.length === 0) return 0;
       return Math.round((correctAnswers / quizQuestions.length) * 100);
     }
 
-    function startQuiz() {
-      quizQuestions = shuffleArray(KANJI_BANK);
+    function mulaiKuis() {
+      var input = document.getElementById("userNameInput");
+      var val = input.value.trim();
+      if (val === "") {
+        document.getElementById("nameError").classList.add("visible");
+        input.focus();
+        return;
+      }
+      document.getElementById("nameError").classList.remove("visible");
+      participantName = val;
+      ulangKuis();
+    }
+
+    function ulangKuis() {
+      quizQuestions = acakArray(KANJI_BANK);
       currentIndex = 0;
       correctAnswers = 0;
       wrongAnswers = 0;
-      displayUserName.textContent = participantName;
-      showScreen(quizScreen);
-      renderQuestion();
+      document.getElementById("displayUserName").textContent = participantName;
+      tampilkanLayar("quizScreen");
+      tampilkanSoal();
     }
 
-    function renderQuestion() {
-      const total = quizQuestions.length;
-      const item = quizQuestions[currentIndex];
+    function tampilkanSoal() {
+      var total = quizQuestions.length;
+      var item = quizQuestions[currentIndex];
 
-      progressText.textContent = "Soal " + (currentIndex + 1) + " / " + total;
-      liveScoreText.textContent = "Skor: " + calculateCurrentScore();
-      kanjiPrompt.textContent = item.kanji;
+      document.getElementById("progressText").textContent = "Soal " + (currentIndex + 1) + " / " + total;
+      document.getElementById("liveScoreText").textContent = "Skor: " + hitungSkor();
+      document.getElementById("kanjiPrompt").textContent = item.kanji;
 
-      const choices = shuffleArray([item.reading, ...item.distractors]);
-      const letters = ["A", "B", "C", "D"];
+      var pilihan = acakArray([item.reading].concat(item.distractors));
+      var huruf = ["A", "B", "C", "D"];
+      var container = document.getElementById("optionsContainer");
+      container.innerHTML = "";
 
-      optionsContainer.innerHTML = "";
-      choices.forEach((choiceText, idx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "option-btn";
+      for (var i = 0; i < pilihan.length; i++) {
+        (function(teksPilihan, idx) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn";
 
-        const badge = document.createElement("span");
-        badge.className = "option-letter";
-        badge.textContent = letters[idx];
+          var badge = document.createElement("span");
+          badge.className = "option-letter";
+          badge.textContent = huruf[idx];
 
-        const label = document.createElement("span");
-        label.className = "option-text";
-        label.textContent = choiceText;
+          var label = document.createElement("span");
+          label.className = "option-text";
+          label.textContent = teksPilihan;
 
-        btn.appendChild(badge);
-        btn.appendChild(label);
-        btn.addEventListener("click", () => handleAnswer(choiceText));
-        optionsContainer.appendChild(btn);
-      });
+          btn.appendChild(badge);
+          btn.appendChild(label);
+          btn.onclick = function() {
+            pilihJawaban(teksPilihan);
+          };
+          container.appendChild(btn);
+        })(pilihan[i], i);
+      }
     }
 
-    function handleAnswer(selectedReading) {
-      const item = quizQuestions[currentIndex];
-      const isCorrect = selectedReading === item.reading;
+    function pilihJawaban(bacaanDipilih) {
+      var item = quizQuestions[currentIndex];
+      var benar = (bacaanDipilih === item.reading);
 
-      const buttons = optionsContainer.querySelectorAll(".option-btn");
-      buttons.forEach(b => (b.disabled = true));
+      var semuaTombol = document.querySelectorAll("#optionsContainer .option-btn");
+      for (var i = 0; i < semuaTombol.length; i++) {
+        semuaTombol[i].disabled = true;
+      }
 
-      if (isCorrect) {
+      var modalBox = document.getElementById("modalBox");
+      var banner = document.getElementById("modalStatusBanner");
+
+      if (benar) {
         correctAnswers++;
         modalBox.classList.remove("is-wrong");
         modalBox.classList.add("is-correct");
-        modalStatusBanner.textContent = "Benar";
+        banner.textContent = "Benar";
       } else {
         wrongAnswers++;
         modalBox.classList.remove("is-correct");
         modalBox.classList.add("is-wrong");
-        modalStatusBanner.textContent = "Salah";
+        banner.textContent = "Salah";
       }
 
-      liveScoreText.textContent = "Skor: " + calculateCurrentScore();
+      document.getElementById("liveScoreText").textContent = "Skor: " + hitungSkor();
+      document.getElementById("modalKanji").textContent = item.kanji;
+      document.getElementById("modalReading").textContent = item.reading;
+      document.getElementById("modalMeaning").textContent = item.meaning;
+      document.getElementById("modalExampleJp").textContent = item.exJp;
+      document.getElementById("modalExampleId").textContent = item.exId;
 
-      modalKanji.textContent = item.kanji;
-      modalReading.textContent = item.reading;
-      modalMeaning.textContent = item.meaning;
-      modalExampleJp.textContent = item.exJp;
-      modalExampleId.textContent = item.exId;
-
-      explanationModal.classList.add("open");
+      document.getElementById("explanationModal").classList.add("open");
     }
 
-    function handleNext() {
-      explanationModal.classList.remove("open");
+    function lanjutSoal() {
+      document.getElementById("explanationModal").classList.remove("open");
       currentIndex++;
 
       if (currentIndex < quizQuestions.length) {
-        renderQuestion();
+        tampilkanSoal();
       } else {
-        showResults();
+        tampilkanHasil();
       }
     }
 
-    function showResults() {
-      const total = quizQuestions.length;
-      const finalScore = Math.round((correctAnswers / total) * 100);
+    function tampilkanHasil() {
+      var total = quizQuestions.length;
+      var skorAkhir = Math.round((correctAnswers / total) * 100);
 
-      let rank = "Nyuumon";
-      if (finalScore >= 85) {
-        rank = "King";
-      } else if (finalScore >= 60) {
-        rank = "Senpai";
+      var gelar = "Nyuumon";
+      if (skorAkhir >= 85) {
+        gelar = "King";
+      } else if (skorAkhir >= 60) {
+        gelar = "Senpai";
       }
 
-      resultUserName.textContent = participantName;
-      finalScoreDisplay.textContent = finalScore;
-      rankTitleDisplay.textContent = rank;
-      correctCountDisplay.textContent = correctAnswers;
-      wrongCountDisplay.textContent = wrongAnswers;
+      document.getElementById("resultUserName").textContent = participantName;
+      document.getElementById("finalScoreDisplay").textContent = skorAkhir;
+      document.getElementById("rankTitleDisplay").textContent = gelar;
+      document.getElementById("correctCountDisplay").textContent = correctAnswers;
+      document.getElementById("wrongCountDisplay").textContent = wrongAnswers;
 
-      showScreen(resultScreen);
+      tampilkanLayar("resultScreen");
     }
 
-    startBtn.addEventListener("click", () => {
-      const val = userNameInput.value.trim();
-      if (!val) {
-        nameError.classList.add("visible");
-        userNameInput.focus();
-        return;
-      }
-      nameError.classList.remove("visible");
-      participantName = val;
-      startQuiz();
-    });
-
-    userNameInput.addEventListener("input", () => {
-      if (userNameInput.value.trim()) {
-        nameError.classList.remove("visible");
-      }
-    });
-
-    userNameInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        startBtn.click();
-      }
-    });
-
-    understandBtn.addEventListener("click", handleNext);
-    retryBtn.addEventListener("click", startQuiz);
-    homeBtn.addEventListener("click", () => {
-      showScreen(startScreen);
-    });
+    function kembaliAwal() {
+      tampilkanLayar("startScreen");
+    }
   </script>
 </body>
 </html>
